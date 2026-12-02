@@ -35,5 +35,15 @@ namespace HouseRentingSystem.Core.Contracts
         Task<HouseFormModel?> GetHouseFormModelByIdAsync(int id);
 
         Task EditAsync(int houseId, HouseFormModel model);
+
+        Task DeleteAsync(int houseId);
+
+        Task<bool> IsRentedAsync(int houseId);
+
+        Task<bool> IsRentedByUserWithIdAsync(int houseId, string userId);
+
+        Task RentAsync(int houseId, string userId);
+
+        Task LeaveAsync(int houseId, string userId);
     }
 }
