@@ -27,7 +27,7 @@
             <br />
 
             <a asp-controller="House" asp-action="Details" asp-route-id="@Model.Id"
-               class="btn btn-success">Details</a>
+               asp-route-information="@Model.GetInformation()" class="btn btn-success">Details</a>
 
             @if (this.User.Identity.IsAuthenticated)
 
