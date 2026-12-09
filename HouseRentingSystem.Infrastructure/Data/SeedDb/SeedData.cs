@@ -10,9 +10,9 @@ namespace HouseRentingSystem.Infrastructure.Data.SeedDb
 {
     internal class SeedData
     {
-        public IdentityUser AgentUser { get; set; }
+        public ApplicationUser AgentUser { get; set; }
 
-        public IdentityUser GuestUser { get; set; }
+        public ApplicationUser GuestUser { get; set; }
 
         public Agent Agent { get; set; }
 
@@ -37,11 +37,11 @@ namespace HouseRentingSystem.Infrastructure.Data.SeedDb
         private void SeedUsers()
         {
 
-            var hasher = new PasswordHasher<IdentityUser>();
+            var hasher = new PasswordHasher<ApplicationUser>();
 
 
 
-            AgentUser = new IdentityUser()
+            AgentUser = new ApplicationUser()
 
             {
 
@@ -65,7 +65,7 @@ namespace HouseRentingSystem.Infrastructure.Data.SeedDb
 
 
 
-            GuestUser = new IdentityUser()
+            GuestUser = new ApplicationUser()
 
             {
 
