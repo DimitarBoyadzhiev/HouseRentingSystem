@@ -17,7 +17,7 @@ namespace HouseRentingSystem.Infrastructure.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.33")
+                .HasAnnotation("ProductVersion", "8.0.34")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -60,6 +60,12 @@ namespace HouseRentingSystem.Infrastructure.Migrations
                             Id = 1,
                             PhoneNumber = "+359888888888",
                             UserId = "dea12856-c198-4129-b3f3-b893d8395082"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            PhoneNumber = "+359888888887",
+                            UserId = "8a81e910-59a3-4681-8dd6-bc06f57607ab"
                         });
                 });
 
@@ -142,17 +148,17 @@ namespace HouseRentingSystem.Infrastructure.Migrations
                         {
                             Id = "dea12856-c198-4129-b3f3-b893d8395082",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "066f423a-8240-48b5-a27c-16998ad3cab4",
+                            ConcurrencyStamp = "d2edce4d-601e-4365-b0d4-c08fd3693582",
                             Email = "agent@mail.com",
                             EmailConfirmed = false,
-                            FirstName = "",
-                            LastName = "",
+                            FirstName = "Agent",
+                            LastName = "Agentov",
                             LockoutEnabled = false,
                             NormalizedEmail = "agent@mail.com",
                             NormalizedUserName = "agent@mail.com",
-                            PasswordHash = "AQAAAAIAAYagAAAAEKcGIeG931tZ0RRnSktqFrXrWzZKciqRLLS18J23fgMmP/jDqXgQHy4DBbCqoMG06A==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEIwvWm6MZqQnxebPyRaUEyRvTiCWyf1pMZi0NetDLXjkBoRYhaOuifXFOfpSP6eelA==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "5200fa29-a8bd-43ba-aa80-8fb9e2344d5c",
+                            SecurityStamp = "bc17144e-4f1d-4d93-ae4e-f26e0fff41c0",
                             TwoFactorEnabled = false,
                             UserName = "agent@mail.com"
                         },
@@ -160,19 +166,37 @@ namespace HouseRentingSystem.Infrastructure.Migrations
                         {
                             Id = "6d5800ce-d726-4fc8-83d9-d6b3ac1f591e",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "f46e09d2-3543-4830-ba64-9e23d2d03e1b",
+                            ConcurrencyStamp = "f0b9c71c-c33f-42dd-98eb-6fe1ff6889a3",
                             Email = "guest@mail.com",
                             EmailConfirmed = false,
-                            FirstName = "",
-                            LastName = "",
+                            FirstName = "Guest",
+                            LastName = "Guestov",
                             LockoutEnabled = false,
                             NormalizedEmail = "guest@mail.com",
                             NormalizedUserName = "guest@mail.com",
-                            PasswordHash = "AQAAAAIAAYagAAAAEPbtF5cuWCskmbrTtehpnSVzWQ3WYacpnjGdpcP/Jkcpnk7E21Qu+I9jG0tVNu7R+A==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEKWR/84j+b+uxcAB5aYdL2XuRKCOV0qRY+B8WTaHSQZ+sHv0BJGi6tgixyv/sl1x+w==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "fce4b80b-ff80-488f-8553-c7b6048f8dae",
+                            SecurityStamp = "3010669b-2f05-48c4-8013-b16d503dda65",
                             TwoFactorEnabled = false,
                             UserName = "guest@mail.com"
+                        },
+                        new
+                        {
+                            Id = "8a81e910-59a3-4681-8dd6-bc06f57607ab",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "98807d1e-5e5b-486a-95b2-f130747116fb",
+                            Email = "admin@mail.com",
+                            EmailConfirmed = false,
+                            FirstName = "Admin",
+                            LastName = "Adminov",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "ADMIN@MAIL.COM",
+                            NormalizedUserName = "ADMIN@MAIL.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOtDsIxiyVD7r3p54xL9i6VO+QiuGrJbrBvKvWZ81cVHONzql886mLZhY+VLeLD2Ew==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "7091939a-814b-444a-afa5-62e61a81e13a",
+                            TwoFactorEnabled = false,
+                            UserName = "admin@mail.com"
                         });
                 });
 

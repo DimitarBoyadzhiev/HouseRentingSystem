@@ -1,10 +1,5 @@
 ﻿using HouseRentingSystem.Infrastructure.Data.Models;
 using Microsoft.AspNetCore.Identity;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace HouseRentingSystem.Infrastructure.Data.SeedDb
 {
@@ -14,7 +9,10 @@ namespace HouseRentingSystem.Infrastructure.Data.SeedDb
 
         public ApplicationUser GuestUser { get; set; }
 
+        public ApplicationUser AdminUser { get; set; }
+
         public Agent Agent { get; set; }
+        public Agent AdminAgent { get; set; }
 
         public Category CottageCategory { get; set; }
 
@@ -42,9 +40,7 @@ namespace HouseRentingSystem.Infrastructure.Data.SeedDb
 
 
             AgentUser = new ApplicationUser()
-
             {
-
                 Id = "dea12856-c198-4129-b3f3-b893d8395082",
 
                 UserName = "agent@mail.com",
@@ -53,14 +49,16 @@ namespace HouseRentingSystem.Infrastructure.Data.SeedDb
 
                 Email = "agent@mail.com",
 
-                NormalizedEmail = "agent@mail.com"
+                NormalizedEmail = "agent@mail.com",
 
+                FirstName = "Agent",
+
+                LastName = "Agentov"
             };
 
 
 
             AgentUser.PasswordHash =
-
                  hasher.HashPassword(AgentUser, "agent123");
 
 
@@ -77,16 +75,41 @@ namespace HouseRentingSystem.Infrastructure.Data.SeedDb
 
                 Email = "guest@mail.com",
 
-                NormalizedEmail = "guest@mail.com"
+                NormalizedEmail = "guest@mail.com",
+
+                FirstName = "Guest",
+
+                LastName = "Guestov"
 
             };
 
 
 
             GuestUser.PasswordHash =
+                hasher.HashPassword(AgentUser, "guest123");
 
-            hasher.HashPassword(AgentUser, "guest123");
 
+            AdminUser = new ApplicationUser()
+            {
+
+                Id = "8a81e910-59a3-4681-8dd6-bc06f57607ab",
+
+                UserName = "admin@mail.com",
+
+                NormalizedUserName = "ADMIN@MAIL.COM",
+
+                Email = "admin@mail.com",
+
+                NormalizedEmail = "ADMIN@MAIL.COM",
+
+                FirstName = "Admin",
+
+                LastName = "Adminov"
+
+            };
+
+            AdminUser.PasswordHash =
+                hasher.HashPassword(AdminUser, "admin123");
         }
 
 
@@ -96,17 +119,18 @@ namespace HouseRentingSystem.Infrastructure.Data.SeedDb
         {
 
             Agent = new Agent()
-
             {
-
                 Id = 1,
-
                 PhoneNumber = "+359888888888",
-
                 UserId = AgentUser.Id
-
             };
 
+            AdminAgent = new Agent()
+            {
+                Id = 6,
+                PhoneNumber = "+359888888887",
+                UserId = AdminUser.Id
+            };
         }
 
 
