@@ -148,7 +148,7 @@ namespace HouseRentingSystem.Infrastructure.Migrations
                         {
                             Id = "dea12856-c198-4129-b3f3-b893d8395082",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "d2edce4d-601e-4365-b0d4-c08fd3693582",
+                            ConcurrencyStamp = "bd16963c-8740-4857-9d63-6e54f52294df",
                             Email = "agent@mail.com",
                             EmailConfirmed = false,
                             FirstName = "Agent",
@@ -156,9 +156,9 @@ namespace HouseRentingSystem.Infrastructure.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "agent@mail.com",
                             NormalizedUserName = "agent@mail.com",
-                            PasswordHash = "AQAAAAIAAYagAAAAEIwvWm6MZqQnxebPyRaUEyRvTiCWyf1pMZi0NetDLXjkBoRYhaOuifXFOfpSP6eelA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOBlus2EsiV2evz54RCTrWXGXomLhITzLNAmvbkhbfkz8yAxWK/2zabwtOnSlFzBUg==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "bc17144e-4f1d-4d93-ae4e-f26e0fff41c0",
+                            SecurityStamp = "34202fd9-2c27-4bde-a6c1-07f2b4f2b6d8",
                             TwoFactorEnabled = false,
                             UserName = "agent@mail.com"
                         },
@@ -166,7 +166,7 @@ namespace HouseRentingSystem.Infrastructure.Migrations
                         {
                             Id = "6d5800ce-d726-4fc8-83d9-d6b3ac1f591e",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "f0b9c71c-c33f-42dd-98eb-6fe1ff6889a3",
+                            ConcurrencyStamp = "424afc3e-a47a-485d-b73b-bcd7ade90874",
                             Email = "guest@mail.com",
                             EmailConfirmed = false,
                             FirstName = "Guest",
@@ -174,9 +174,9 @@ namespace HouseRentingSystem.Infrastructure.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "guest@mail.com",
                             NormalizedUserName = "guest@mail.com",
-                            PasswordHash = "AQAAAAIAAYagAAAAEKWR/84j+b+uxcAB5aYdL2XuRKCOV0qRY+B8WTaHSQZ+sHv0BJGi6tgixyv/sl1x+w==",
+                            PasswordHash = "AQAAAAIAAYagAAAAELHVyDQ7IPtDY0FPEBo30DDU/y2PdBqWo8Juw/uvXdckGjQ81/Q1RKJIRm5iNzlnog==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "3010669b-2f05-48c4-8013-b16d503dda65",
+                            SecurityStamp = "df5f4500-0a09-4755-aa11-d3b5cb37ad86",
                             TwoFactorEnabled = false,
                             UserName = "guest@mail.com"
                         },
@@ -184,7 +184,7 @@ namespace HouseRentingSystem.Infrastructure.Migrations
                         {
                             Id = "8a81e910-59a3-4681-8dd6-bc06f57607ab",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "98807d1e-5e5b-486a-95b2-f130747116fb",
+                            ConcurrencyStamp = "ef902bfd-eda3-4221-80f4-3db432ec4a1a",
                             Email = "admin@mail.com",
                             EmailConfirmed = false,
                             FirstName = "Admin",
@@ -192,9 +192,9 @@ namespace HouseRentingSystem.Infrastructure.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@MAIL.COM",
                             NormalizedUserName = "ADMIN@MAIL.COM",
-                            PasswordHash = "AQAAAAIAAYagAAAAEOtDsIxiyVD7r3p54xL9i6VO+QiuGrJbrBvKvWZ81cVHONzql886mLZhY+VLeLD2Ew==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEFN4yC3W2jywEXoIlVYdSAJjHtY/OoztaNvwvfZ0s3cyLW5prglwRs92kAhZxIOp+g==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "7091939a-814b-444a-afa5-62e61a81e13a",
+                            SecurityStamp = "cf6f6afe-41d4-4582-b59b-4474e7a459e4",
                             TwoFactorEnabled = false,
                             UserName = "admin@mail.com"
                         });
@@ -274,6 +274,10 @@ namespace HouseRentingSystem.Infrastructure.Migrations
                         .HasColumnType("nvarchar(max)")
                         .HasComment("House image");
 
+                    b.Property<bool>("IsApproved")
+                        .HasColumnType("bit")
+                        .HasComment("Is the house approved by admin");
+
                     b.Property<decimal>("PricePerMonth")
                         .HasColumnType("decimal(18, 2)")
                         .HasComment("Montly Price");
@@ -308,6 +312,7 @@ namespace HouseRentingSystem.Infrastructure.Migrations
                             CategoryId = 3,
                             Description = "A big house for your whole family. Don't miss to buy a house with three bedrooms.",
                             ImageUrl = "https://www.luxury-architecture.net/wp-content/uploads/2017/12/1513217889-7597-FAIRWAYS-010.jpg",
+                            IsApproved = false,
                             PricePerMonth = 2100.00m,
                             RenterId = "6d5800ce-d726-4fc8-83d9-d6b3ac1f591e",
                             Title = "Big House Marina"
@@ -320,6 +325,7 @@ namespace HouseRentingSystem.Infrastructure.Migrations
                             CategoryId = 2,
                             Description = "It has the best comfort you will ever ask for. With two bedrooms, it is great for your family.",
                             ImageUrl = "https://cf.bstatic.com/xdata/images/hotel/max1024x768/179489660.jpg?k=2029f6d9589b49c95dcc9503a265e292c2cdfcb5277487a0050397c3f8dd545a&o=&hp=1",
+                            IsApproved = false,
                             PricePerMonth = 1200.00m,
                             Title = "Family House Comfort"
                         },
@@ -331,6 +337,7 @@ namespace HouseRentingSystem.Infrastructure.Migrations
                             CategoryId = 2,
                             Description = "This luxurious house is everything you will need. It is just excellent.",
                             ImageUrl = "https://i.pinimg.com/originals/a6/f5/85/a6f5850a77633c56e4e4ac4f867e3c00.jpg",
+                            IsApproved = false,
                             PricePerMonth = 2000.00m,
                             Title = "Grand House"
                         });
