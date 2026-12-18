@@ -16,5 +16,7 @@ namespace HouseRentingSystem.Infrastructure.Data.Models
         [MaxLength(UserLastNameMaxLength)]
         [PersonalData]
         public string LastName { get; set; } = string.Empty;
+
+        public Agent? Agent { get; set; }
     }
 }

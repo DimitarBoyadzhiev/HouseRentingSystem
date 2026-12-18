@@ -5,7 +5,6 @@ using HouseRentingSystem.Core.Extensions;
 using HouseRentingSystem.Core.Models.House;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.VisualBasic;
 using System.Security.Claims;
 
 namespace HouseRentingSystem.Controllers
@@ -46,6 +45,11 @@ namespace HouseRentingSystem.Controllers
         {
             var userId = User.Id();
             IEnumerable<HouseServiceModel> model;
+
+            if (User.IsAdmin())
+            {
+                return RedirectToAction("Mine", "House", new { area = "Admin" });
+            }
 
             if (await agentService.ExistsByIdAsync(userId))
             {

@@ -47,7 +47,8 @@ namespace HouseRentingSystem.Infrastructure.Migrations
                     b.HasIndex("PhoneNumber")
                         .IsUnique();
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("UserId")
+                        .IsUnique();
 
                     b.ToTable("Agents", t =>
                         {
@@ -148,7 +149,7 @@ namespace HouseRentingSystem.Infrastructure.Migrations
                         {
                             Id = "dea12856-c198-4129-b3f3-b893d8395082",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "81398f21-d1fd-4be4-8cc6-e12e4bf2f7f4",
+                            ConcurrencyStamp = "16f7eb6d-9d78-4f0a-bc04-2fd2d042f39d",
                             Email = "agent@mail.com",
                             EmailConfirmed = false,
                             FirstName = "Agent",
@@ -156,9 +157,9 @@ namespace HouseRentingSystem.Infrastructure.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "agent@mail.com",
                             NormalizedUserName = "agent@mail.com",
-                            PasswordHash = "AQAAAAIAAYagAAAAEEFgdLlUvPx17U49vm5CuJdq3hfF+vjOf1upYYbRyNEuHDTwysfn0Ttd2zlW3k5BXQ==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEIabUL/SJLNBSmG99RCOErxBdiAOeeyVmMlGQ/2h+gpBMUw8BcFizJFT3lBm76dT5Q==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "24b94421-d6d6-4d51-a702-ef5ae8baf985",
+                            SecurityStamp = "adc032f1-bf8a-4847-a50d-02ab7f7776e9",
                             TwoFactorEnabled = false,
                             UserName = "agent@mail.com"
                         },
@@ -166,7 +167,7 @@ namespace HouseRentingSystem.Infrastructure.Migrations
                         {
                             Id = "6d5800ce-d726-4fc8-83d9-d6b3ac1f591e",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "bbac2884-ad2e-4a8e-b3e4-9c538ebf1ee1",
+                            ConcurrencyStamp = "aaf9f5d8-ddf8-4327-afa2-1dd93c996f18",
                             Email = "guest@mail.com",
                             EmailConfirmed = false,
                             FirstName = "Guest",
@@ -174,9 +175,9 @@ namespace HouseRentingSystem.Infrastructure.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "guest@mail.com",
                             NormalizedUserName = "guest@mail.com",
-                            PasswordHash = "AQAAAAIAAYagAAAAEHsWZx11NtO4L+gy/qFppb5v8960pzNXxxnPQ9xxZn9t33QobqWYZf4B7nx/QgYxkA==",
+                            PasswordHash = "AQAAAAIAAYagAAAAELnCqDRvS849GtnlB3vNTblmBE0FIH6sF90sGaaMh5J63Vtch3SkVUf0FPL57Rr9vQ==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "22ab485d-cbab-48e0-b81e-07429c1c3224",
+                            SecurityStamp = "079f7fa2-9c37-4af1-99dc-8c2962114624",
                             TwoFactorEnabled = false,
                             UserName = "guest@mail.com"
                         },
@@ -184,7 +185,7 @@ namespace HouseRentingSystem.Infrastructure.Migrations
                         {
                             Id = "8a81e910-59a3-4681-8dd6-bc06f57607ab",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "5a34abec-3742-48a8-bbaf-185b6e335420",
+                            ConcurrencyStamp = "2147d5a2-c3f7-4ea0-8709-56f440f85609",
                             Email = "admin@mail.com",
                             EmailConfirmed = false,
                             FirstName = "Admin",
@@ -192,9 +193,9 @@ namespace HouseRentingSystem.Infrastructure.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@MAIL.COM",
                             NormalizedUserName = "ADMIN@MAIL.COM",
-                            PasswordHash = "AQAAAAIAAYagAAAAENbshZieHh5PNuv3UzgGmnlYoiftcaAU2mdZp3es+7u9s+dXvj9A1+FCrwuFy0OSNQ==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEE66AZLlwItjEyrVrc8KTZU0DzBArahHRpuYGy+jy4j2NZlaM0d8C3ropsETmLYeWQ==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "efff1b49-fecb-4c9f-9bf4-f6e764cef049",
+                            SecurityStamp = "5f3836c1-7a02-4985-b3ed-f7c895fabbb5",
                             TwoFactorEnabled = false,
                             UserName = "admin@mail.com"
                         });
@@ -283,7 +284,7 @@ namespace HouseRentingSystem.Infrastructure.Migrations
                         .HasComment("Montly Price");
 
                     b.Property<string>("RenterId")
-                        .HasColumnType("nvarchar(max)")
+                        .HasColumnType("nvarchar(450)")
                         .HasComment("Renter Identifier");
 
                     b.Property<string>("Title")
@@ -297,6 +298,8 @@ namespace HouseRentingSystem.Infrastructure.Migrations
                     b.HasIndex("AgentId");
 
                     b.HasIndex("CategoryId");
+
+                    b.HasIndex("RenterId");
 
                     b.ToTable("Houses", t =>
                         {
@@ -506,8 +509,8 @@ namespace HouseRentingSystem.Infrastructure.Migrations
             modelBuilder.Entity("HouseRentingSystem.Infrastructure.Data.Models.Agent", b =>
                 {
                     b.HasOne("HouseRentingSystem.Infrastructure.Data.Models.ApplicationUser", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId")
+                        .WithOne("Agent")
+                        .HasForeignKey("HouseRentingSystem.Infrastructure.Data.Models.Agent", "UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -528,9 +531,15 @@ namespace HouseRentingSystem.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("HouseRentingSystem.Infrastructure.Data.Models.ApplicationUser", "Renter")
+                        .WithMany()
+                        .HasForeignKey("RenterId");
+
                     b.Navigation("Agent");
 
                     b.Navigation("Category");
+
+                    b.Navigation("Renter");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -587,6 +596,11 @@ namespace HouseRentingSystem.Infrastructure.Migrations
             modelBuilder.Entity("HouseRentingSystem.Infrastructure.Data.Models.Agent", b =>
                 {
                     b.Navigation("Houses");
+                });
+
+            modelBuilder.Entity("HouseRentingSystem.Infrastructure.Data.Models.ApplicationUser", b =>
+                {
+                    b.Navigation("Agent");
                 });
 
             modelBuilder.Entity("HouseRentingSystem.Infrastructure.Data.Models.Category", b =>
