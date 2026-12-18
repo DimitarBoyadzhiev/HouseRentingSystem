@@ -148,7 +148,7 @@ namespace HouseRentingSystem.Infrastructure.Migrations
                         {
                             Id = "dea12856-c198-4129-b3f3-b893d8395082",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "bd16963c-8740-4857-9d63-6e54f52294df",
+                            ConcurrencyStamp = "81398f21-d1fd-4be4-8cc6-e12e4bf2f7f4",
                             Email = "agent@mail.com",
                             EmailConfirmed = false,
                             FirstName = "Agent",
@@ -156,9 +156,9 @@ namespace HouseRentingSystem.Infrastructure.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "agent@mail.com",
                             NormalizedUserName = "agent@mail.com",
-                            PasswordHash = "AQAAAAIAAYagAAAAEOBlus2EsiV2evz54RCTrWXGXomLhITzLNAmvbkhbfkz8yAxWK/2zabwtOnSlFzBUg==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEEFgdLlUvPx17U49vm5CuJdq3hfF+vjOf1upYYbRyNEuHDTwysfn0Ttd2zlW3k5BXQ==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "34202fd9-2c27-4bde-a6c1-07f2b4f2b6d8",
+                            SecurityStamp = "24b94421-d6d6-4d51-a702-ef5ae8baf985",
                             TwoFactorEnabled = false,
                             UserName = "agent@mail.com"
                         },
@@ -166,7 +166,7 @@ namespace HouseRentingSystem.Infrastructure.Migrations
                         {
                             Id = "6d5800ce-d726-4fc8-83d9-d6b3ac1f591e",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "424afc3e-a47a-485d-b73b-bcd7ade90874",
+                            ConcurrencyStamp = "bbac2884-ad2e-4a8e-b3e4-9c538ebf1ee1",
                             Email = "guest@mail.com",
                             EmailConfirmed = false,
                             FirstName = "Guest",
@@ -174,9 +174,9 @@ namespace HouseRentingSystem.Infrastructure.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "guest@mail.com",
                             NormalizedUserName = "guest@mail.com",
-                            PasswordHash = "AQAAAAIAAYagAAAAELHVyDQ7IPtDY0FPEBo30DDU/y2PdBqWo8Juw/uvXdckGjQ81/Q1RKJIRm5iNzlnog==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEHsWZx11NtO4L+gy/qFppb5v8960pzNXxxnPQ9xxZn9t33QobqWYZf4B7nx/QgYxkA==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "df5f4500-0a09-4755-aa11-d3b5cb37ad86",
+                            SecurityStamp = "22ab485d-cbab-48e0-b81e-07429c1c3224",
                             TwoFactorEnabled = false,
                             UserName = "guest@mail.com"
                         },
@@ -184,7 +184,7 @@ namespace HouseRentingSystem.Infrastructure.Migrations
                         {
                             Id = "8a81e910-59a3-4681-8dd6-bc06f57607ab",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "ef902bfd-eda3-4221-80f4-3db432ec4a1a",
+                            ConcurrencyStamp = "5a34abec-3742-48a8-bbaf-185b6e335420",
                             Email = "admin@mail.com",
                             EmailConfirmed = false,
                             FirstName = "Admin",
@@ -192,9 +192,9 @@ namespace HouseRentingSystem.Infrastructure.Migrations
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@MAIL.COM",
                             NormalizedUserName = "ADMIN@MAIL.COM",
-                            PasswordHash = "AQAAAAIAAYagAAAAEFN4yC3W2jywEXoIlVYdSAJjHtY/OoztaNvwvfZ0s3cyLW5prglwRs92kAhZxIOp+g==",
+                            PasswordHash = "AQAAAAIAAYagAAAAENbshZieHh5PNuv3UzgGmnlYoiftcaAU2mdZp3es+7u9s+dXvj9A1+FCrwuFy0OSNQ==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "cf6f6afe-41d4-4582-b59b-4474e7a459e4",
+                            SecurityStamp = "efff1b49-fecb-4c9f-9bf4-f6e764cef049",
                             TwoFactorEnabled = false,
                             UserName = "admin@mail.com"
                         });
@@ -418,6 +418,29 @@ namespace HouseRentingSystem.Infrastructure.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("AspNetUserClaims", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 5,
+                            ClaimType = "user:fullname",
+                            ClaimValue = "Agent Agentov",
+                            UserId = "dea12856-c198-4129-b3f3-b893d8395082"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            ClaimType = "user:fullname",
+                            ClaimValue = "Guest Guestov",
+                            UserId = "6d5800ce-d726-4fc8-83d9-d6b3ac1f591e"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            ClaimType = "user:fullname",
+                            ClaimValue = "Admin Adminov",
+                            UserId = "8a81e910-59a3-4681-8dd6-bc06f57607ab"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>

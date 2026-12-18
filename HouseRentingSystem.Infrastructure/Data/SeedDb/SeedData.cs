@@ -1,11 +1,18 @@
 ﻿using HouseRentingSystem.Infrastructure.Data.Models;
 using Microsoft.AspNetCore.Identity;
+using static HouseRentingSystem.Infrastructure.Constants.CustomClaims;
 
 namespace HouseRentingSystem.Infrastructure.Data.SeedDb
 {
     internal class SeedData
     {
         public ApplicationUser AgentUser { get; set; }
+
+        public IdentityUserClaim<string> AgentUserClaim { get; set; }
+
+        public IdentityUserClaim<string> GuestUserClaim { get; set; }
+
+        public IdentityUserClaim<string> AdminUserClaim { get; set; }
 
         public ApplicationUser GuestUser { get; set; }
 
@@ -56,6 +63,13 @@ namespace HouseRentingSystem.Infrastructure.Data.SeedDb
                 LastName = "Agentov"
             };
 
+            AgentUserClaim = new IdentityUserClaim<string>()
+            {
+                Id = 5,
+                UserId = "dea12856-c198-4129-b3f3-b893d8395082",
+                ClaimType = UserFullNameClaim,
+                ClaimValue = "Agent Agentov"
+            };
 
 
             AgentUser.PasswordHash =
@@ -83,7 +97,13 @@ namespace HouseRentingSystem.Infrastructure.Data.SeedDb
 
             };
 
-
+            GuestUserClaim = new IdentityUserClaim<string>()
+            {
+                Id = 6,
+                UserId = "6d5800ce-d726-4fc8-83d9-d6b3ac1f591e",
+                ClaimType = UserFullNameClaim,
+                ClaimValue = "Guest Guestov"
+            };
 
             GuestUser.PasswordHash =
                 hasher.HashPassword(AgentUser, "guest123");
@@ -107,6 +127,14 @@ namespace HouseRentingSystem.Infrastructure.Data.SeedDb
                 LastName = "Adminov"
 
             };
+
+            AdminUserClaim = new IdentityUserClaim<string>()
+            {
+                Id = 7,
+                UserId = "8a81e910-59a3-4681-8dd6-bc06f57607ab",
+                ClaimType = UserFullNameClaim,
+                ClaimValue = "Admin Adminov"
+            }; 
 
             AdminUser.PasswordHash =
                 hasher.HashPassword(AdminUser, "admin123");
