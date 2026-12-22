@@ -15,5 +15,9 @@ namespace HouseRentingSystem.Core.Constants
         public const string PhoneExists = "Phone number already exists";
 
         public const string HasRents = "You should have no rents to become an agent";
+
+        public const string UserMessageSuccess = "UserMessageSuccess";
+
+        public const string UserMessageError = "UserMessageError";
     }
 }
